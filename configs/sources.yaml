@@ -1,0 +1,54 @@
+# Source registry describing available collectors.
+sources:
+  - id: mock-default
+    type: mock
+    enabled: true
+    platform: MOCK
+    section: Demo
+    top_k: 5
+    respect_robots: true
+    rate_limit: null
+    headers: {}
+    time_active:
+      start: 2024-01-01
+      end: null
+    sort_semantics: descending rank (1 is hottest)
+    allow_summary_fetch: false
+    adapter_version: 0.1.0
+    options: {}
+
+  - id: example-rss
+    type: example_rss
+    enabled: true
+    platform: ExampleRSS
+    section: Feed
+    top_k: 10
+    respect_robots: true
+    rate_limit: null
+    headers: {}
+    time_active:
+      start: 2024-01-01
+      end: null
+    sort_semantics: published order
+    allow_summary_fetch: false
+    adapter_version: 0.1.0
+    options:
+      feed_path: configs/sample_data/example_feed.xml
+
+  - id: example-html
+    type: example_html
+    enabled: true
+    platform: ExampleHTML
+    section: StaticPage
+    top_k: 10
+    respect_robots: true
+    rate_limit: null
+    headers: {}
+    time_active:
+      start: 2024-01-01
+      end: null
+    sort_semantics: descending rank attribute
+    allow_summary_fetch: false
+    adapter_version: 0.1.0
+    options:
+      page_path: configs/sample_data/example_hot.html
