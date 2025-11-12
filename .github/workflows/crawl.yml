@@ -1,0 +1,28 @@
+name: scheduled-crawl
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -e .[dev]
+      - name: Run crawl
+        run: hotstore crawl --config-dir config --sources all --output-dir output
+      - name: Persist artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hotstore-output
+          path: |
+            output/raw
+            output/meta
+          retention-days: 7

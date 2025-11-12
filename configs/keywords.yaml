@@ -1,0 +1,19 @@
+# Keyword groups used for tagging items. These are neutral labels and do not filter collection.
+groups:
+  - id: tech
+    description: Technology signals
+    must: []
+    any:
+      - ai
+      - artificial intelligence
+      - startup
+    exclude: []
+  - id: finance
+    description: Finance related
+    must: []
+    any:
+      - market
+      - finance
+      - stock
+    exclude:
+      - rumor
